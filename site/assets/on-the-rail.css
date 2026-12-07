@@ -1,0 +1,120 @@
+/* On the rail visual layer. Source of truth: site/src/render.ts */
+:root {
+  --bg: #14181a;
+  --card: #1e2628;
+  --ink: #f3efe4;
+  --ink-soft: #c8c2b4;
+  --accent: #8fd0a8;
+  --accent-ink: #102018;
+  --line: #8ea0a4;
+  color-scheme: dark;
+}
+:root[data-theme="night"] {
+  --bg: #14181a;
+  --card: #1e2628;
+  --ink: #f3efe4;
+  --ink-soft: #c8c2b4;
+  --accent: #8fd0a8;
+  --accent-ink: #102018;
+  --line: #8ea0a4;
+  color-scheme: dark;
+}
+:root[data-theme="day"] {
+  --bg: #f3efe6;
+  --card: #e7e1d4;
+  --ink: #1c1914;
+  --ink-soft: #3f3a32;
+  --accent: #0b5c34;
+  --accent-ink: #f7f4ec;
+  --line: #5c564c;
+  color-scheme: light;
+}
+body { background: var(--bg); color: var(--ink); }
+header.site .inner { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.theme-toggle {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 0.8rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+}
+a { color: var(--accent); }
+ul.job-list li,
+article.job,
+.role-links a,
+.receipt { background: var(--card); color: var(--ink); }
+.job-list { margin: 0; padding: 0; }
+article.job {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0 0 0.75rem;
+}
+article.job a.card { display: block; padding: 0.85rem 1rem; text-decoration: none; color: inherit; min-height: 44px; }
+.skyline { display: block; width: 100%; max-width: 728px; height: auto; color: var(--ink); }
+.metro-skyline { max-width: 728px; }
+.receipt {
+  max-width: 728px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1rem 0;
+  padding: 1.15rem 1rem 0.85rem;
+  border: 1px solid var(--line);
+  -webkit-mask-image: radial-gradient(circle at 50% 0, transparent 7px, #000 7.5px);
+  mask-image: radial-gradient(circle at 50% 0, transparent 7px, #000 7.5px);
+  -webkit-mask-size: 16px 100%;
+  mask-size: 16px 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+}
+.apply-dock { z-index: 1; }
+@media (max-width: 360px) {
+  .apply-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-top: 0.5rem;
+  }
+  footer.site,
+  .report-links,
+  a.report {
+    position: relative;
+    z-index: 2;
+    scroll-margin-bottom: 4.75rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  article.job { animation-name: onrail-rise; animation-duration: 0.45s; animation-fill-mode: both; animation-timing-function: ease; }
+  article.job:nth-of-type(1) { animation-delay: 0ms; }
+  article.job:nth-of-type(2) { animation-delay: 35ms; }
+  article.job:nth-of-type(3) { animation-delay: 70ms; }
+  article.job:nth-of-type(4) { animation-delay: 105ms; }
+  article.job:nth-of-type(5) { animation-delay: 140ms; }
+  article.job:nth-of-type(6) { animation-delay: 175ms; }
+  article.job:nth-of-type(7) { animation-delay: 210ms; }
+  article.job:nth-of-type(8) { animation-delay: 245ms; }
+  article.job:nth-of-type(9) { animation-delay: 280ms; }
+  article.job:nth-of-type(10) { animation-delay: 315ms; }
+  article.job:nth-of-type(11) { animation-delay: 350ms; }
+  article.job:nth-of-type(12) { animation-delay: 385ms; }
+  article.job::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(243, 239, 228, 0.28), transparent);
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+  article.job:hover::before { animation: onrail-sweep 0.7s ease; }
+}
+@keyframes onrail-sweep { to { transform: translateX(320%); } }
+@keyframes onrail-rise { from { transform: translateY(6px); } to { transform: none; } }

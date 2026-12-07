@@ -3,9 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14181a">
+<script>(function () {
+  var theme = 'night';
+  try {
+    var stored = localStorage.getItem("hh-service");
+    if (stored === 'day' || stored === 'night') theme = stored;
+  } catch (err) {
+    theme = 'night';
+  }
+  var sel = 'meta[name="theme-color"]';
+  var night = '#14181a';
+  var day = '#f3efe6';
+  var meta = document.querySelector(sel);
+  document.documentElement.setAttribute('data-theme', theme);
+  if (meta) meta.setAttribute('content', theme === 'day' ? day : night);
+})();</script>
 <title>Listing no longer available — HospitalityHub</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/on-the-rail.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -15,6 +32,7 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 15v6"/><path d="M5 3h14l-5.5 7.5a2 2 0 0 1-3 0Z"/></svg>
       HospitalityHub
     </a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Day service</button>
   </div>
 </header>
 <main id="main">
@@ -28,5 +46,26 @@
 <footer class="site">
   <div class="inner"><p>Apply links go to the original source.</p></div>
 </footer>
+<script>(function () {
+  var button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
+  function apply(theme, persist) {
+  var sel = 'meta[name="theme-color"]';
+  var night = '#14181a';
+  var day = '#f3efe6';
+  var meta = document.querySelector(sel);
+  document.documentElement.setAttribute('data-theme', theme);
+  if (meta) meta.setAttribute('content', theme === 'day' ? day : night);
+    button.setAttribute('aria-pressed', theme === 'day' ? 'true' : 'false');
+    if (!persist) return;
+    try { localStorage.setItem("hh-service", theme); } catch (err) {}
+  }
+  var current = document.documentElement.getAttribute('data-theme') === 'day' ? 'day' : 'night';
+  apply(current, false);
+  button.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'day' ? 'night' : 'day';
+    apply(next, true);
+  });
+})();</script>
 </body>
 </html>

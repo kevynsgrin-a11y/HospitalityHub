@@ -20,7 +20,7 @@ the sitemap. Until the guard is implemented, all pages carry `noindex, follow`.
 
 ## Template token contracts
 
-- `metro.html`: `{{METRO_NAME}} {{METRO_SLUG}} {{STATE}} {{ACTIVE_COUNT}} {{ROBOTS_META}}`
+- `metro.html`: `{{METRO_NAME}} {{METRO_SLUG}} {{STATE}} {{ACTIVE_COUNT}} {{ROBOTS_META}} {{SKYLINE}}`
 - `role.html`: `{{METRO_NAME}} {{METRO_SLUG}} {{ROLE_LABEL}} {{ROLE_SLUG}} {{ROBOTS_META}} {{JOB_CARDS}}`
 - `job.html`: `{{TITLE}} {{EMPLOYER}} {{VENUE_TYPE}} {{LOCATION}} {{DATE_POSTED}} {{APPLY_URL}} {{SOURCE_NAME}} {{JSONLD}} {{FACT_ROWS}} {{DESCRIPTION_HTML}}`
 
