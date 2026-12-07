@@ -4,17 +4,34 @@
              {{APPLY_URL}} {{SOURCE_NAME}} {{JSONLD}} {{FACT_ROWS}} {{DESCRIPTION_HTML}}
      Rules enforced by the generator, not this template:
        - NULL fields are omitted entirely from {{FACT_ROWS}} (never rendered as empty/placeholder).
-       - Compensation appears if and only if the source supplied it.
+       - Pay text comes from payDisplay: supplied raw text, else a numeric range, else "Pay not stated" for CA and "See posting" otherwise. Other NULL fields are still omitted from {{FACT_ROWS}}.
        - {{JSONLD}} is the JobPosting JSON-LD block (Batch 5; see docs/SEO.md for compliance).
        - Expired listings are never rendered: the route 410s via _redirects and leaves the sitemap. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14181a">
+<script>(function () {
+  var theme = 'night';
+  try {
+    var stored = localStorage.getItem("hh-service");
+    if (stored === 'day' || stored === 'night') theme = stored;
+  } catch (err) {
+    theme = 'night';
+  }
+  var sel = 'meta[name="theme-color"]';
+  var night = '#14181a';
+  var day = '#f3efe6';
+  var meta = document.querySelector(sel);
+  document.documentElement.setAttribute('data-theme', theme);
+  if (meta) meta.setAttribute('content', theme === 'day' ? day : night);
+})();</script>
 <title>{{TITLE}} — {{EMPLOYER}} — HospitalityHub</title>
 <meta name="description" content="{{TITLE}} at {{EMPLOYER}}, {{LOCATION}}. Apply directly at the source.">
 {{JSONLD}}
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/on-the-rail.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -24,6 +41,7 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 15v6"/><path d="M5 3h14l-5.5 7.5a2 2 0 0 1-3 0Z"/></svg>
       HospitalityHub
     </a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Day service</button>
   </div>
 </header>
 <main id="main">
@@ -31,6 +49,7 @@
   <h1>{{TITLE}}</h1>
   <p><span class="chip">{{VENUE_TYPE}}</span></p>
 
+  <div class="receipt">
   <dl class="facts">
     {{FACT_ROWS}}
     <!-- Each supplied field renders as:
@@ -39,8 +58,9 @@
          <div><dt>Pay</dt><dd>{compensation}</dd></div>           <- only when source supplied it
          <div><dt>Posted</dt><dd>{date_posted}</dd></div> -->
   </dl>
+  </div>
 
-  <a class="apply" href="{{APPLY_URL}}" rel="noopener nofollow external">
+  <a class="apply apply-dock" href="{{APPLY_URL}}" rel="noopener nofollow external">
     Apply at {{SOURCE_NAME}}
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
   </a>
@@ -53,5 +73,26 @@
 <footer class="site">
   <div class="inner"><p>Apply links go to the original source.</p></div>
 </footer>
+<script>(function () {
+  var button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
+  function apply(theme, persist) {
+  var sel = 'meta[name="theme-color"]';
+  var night = '#14181a';
+  var day = '#f3efe6';
+  var meta = document.querySelector(sel);
+  document.documentElement.setAttribute('data-theme', theme);
+  if (meta) meta.setAttribute('content', theme === 'day' ? day : night);
+    button.setAttribute('aria-pressed', theme === 'day' ? 'true' : 'false');
+    if (!persist) return;
+    try { localStorage.setItem("hh-service", theme); } catch (err) {}
+  }
+  var current = document.documentElement.getAttribute('data-theme') === 'day' ? 'day' : 'night';
+  apply(current, false);
+  button.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'day' ? 'night' : 'day';
+    apply(next, true);
+  });
+})();</script>
 </body>
 </html>

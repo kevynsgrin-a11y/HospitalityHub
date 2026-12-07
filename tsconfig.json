@@ -11,7 +11,8 @@
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["worker/src/**/*.ts", "worker/test/**/*.ts"]
+  "include": ["worker/src/**/*.ts", "worker/test/**/*.ts", "site/src/**/*.ts", "site/tests/**/*.ts"]
 }
